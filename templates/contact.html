@@ -81,11 +81,11 @@
                 <form class="space-y-6">
                     <div>
                         <label class="block text-[10px] font-bold text-slate-400 uppercase tracking-widest mb-2">Nombre completo</label>
-                        <input type="text" class="w-full bg-brand-dark border border-white/10 p-3 rounded-lg focus:border-brand-teal outline-none transition text-white text-sm" placeholder="Ej. Juan Pérez">
+                        <input type="text" id="nombreCliente" class="w-full bg-brand-dark border border-white/10 p-3 rounded-lg focus:border-brand-teal outline-none transition text-white text-sm" placeholder="Ej. Juan Pérez">
                     </div>
                     <div>
                         <label class="block text-[10px] font-bold text-slate-400 uppercase tracking-widest mb-2">Asunto / Servicio requerido</label>
-                        <select class="w-full bg-brand-dark border border-white/10 p-3 rounded-lg focus:border-brand-teal outline-none transition text-slate-300 text-sm">
+                        <select id="asuntoCliente" class="w-full bg-brand-dark border border-white/10 p-3 rounded-lg focus:border-brand-teal outline-none transition text-slate-300 text-sm">
                             <option>Mantenimiento de Tableros</option>
                             <option>Instalaciones Eléctricas Generales</option>
                             <option>Rebobinado de Motores</option>
@@ -95,9 +95,9 @@
                     </div>
                     <div>
                         <label class="block text-[10px] font-bold text-slate-400 uppercase tracking-widest mb-2">Mensaje</label>
-                        <textarea rows="4" class="w-full bg-brand-dark border border-white/10 p-3 rounded-lg focus:border-brand-teal outline-none transition text-white text-sm" placeholder="Describa los detalles de su proyecto..."></textarea>
+                        <textarea id="mensajeCliente" rows="4" class="w-full bg-brand-dark border border-white/10 p-3 rounded-lg focus:border-brand-teal outline-none transition text-white text-sm" placeholder="Describa los detalles de su proyecto..."></textarea>
                     </div>
-                    <button type="button" class="w-full bg-brand-teal py-4 text-white font-bold rounded-xl hover:bg-brand-neon hover:text-brand-dark transition uppercase tracking-widest text-xs shadow-xl shadow-brand-teal/20">
+                    <button type="button" onclick="enviarWhatsApp()" class="w-full bg-brand-teal py-4 text-white font-bold rounded-xl hover:bg-brand-neon hover:text-brand-dark transition uppercase tracking-widest text-xs shadow-xl shadow-brand-teal/20">
                         Enviar Mensaje
                     </button>
                 </form>
@@ -108,5 +108,33 @@
     <footer class="py-12 text-center bg-brand-darker border-t border-white/5">
         <p class="text-[10px] uppercase tracking-[0.3em] font-bold text-slate-600">© 2026 SYNKROTEC</p>
     </footer>
+
+    <script>
+        function enviarWhatsApp() {
+            // Leer los datos
+            let nombre = document.getElementById("nombreCliente").value;
+            let asunto = document.getElementById("asuntoCliente").value;
+            let mensaje = document.getElementById("mensajeCliente").value;
+
+            // Validar que no esté vacío
+            if (nombre === "" || mensaje === "") {
+                alert("Por favor, ingresa tu nombre y los detalles de tu proyecto.");
+                return;
+            }
+
+            // Número de SYNKROTEC
+            let numeroWhatsApp = "59169881273";
+
+            // Armar el mensaje (usamos %0A para los saltos de línea en WhatsApp)
+            let textoMensaje = "Hola SYNKROTEC, necesito una cotización.%0A%0A" +
+                               "*Nombre:* " + nombre + "%0A" +
+                               "*Asunto:* " + asunto + "%0A" +
+                               "*Detalles:* " + mensaje;
+
+            // Abrir WhatsApp
+            let url = "https://wa.me/" + numeroWhatsApp + "?text=" + textoMensaje;
+            window.open(url, '_blank');
+        }
+    </script>
 </body>
 </html>
