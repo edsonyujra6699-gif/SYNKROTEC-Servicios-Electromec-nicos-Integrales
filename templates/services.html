@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Servicios | SYNKROTEC</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Exo+2:wght@700;900&family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: { sans: ['Inter', 'sans-serif'], title: ['Exo 2', 'sans-serif'] },
+                    colors: { brand: { dark: '#020617', slate: '#0f172a', teal: '#0A988B', neon: '#0ddecb' } }
+                }
+            }
+        }
+    </script>
+    <style>
+        .text-gradient { background: linear-gradient(90deg, #0A988B 0%, #0ddecb 100%); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
+        .glass { background: rgba(15, 23, 42, 0.85); backdrop-filter: blur(12px); border: 1px solid rgba(255, 255, 255, 0.08); }
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #020617; }
+        ::-webkit-scrollbar-thumb { background: #0A988B; border-radius: 10px; }
+    </style>
+</head>
+<body class="bg-brand-dark text-slate-300 font-sans antialiased">
+
+    <nav class="fixed w-full z-50 glass border-b border-white/5">
+        <div class="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
+            <div class="font-title text-2xl font-black text-white tracking-tighter">SYNKRO<span class="text-brand-teal">TEC</span></div>
+            <div class="hidden md:flex items-center space-x-10 text-[11px] font-bold uppercase tracking-[0.2em]">
+                <a href="/" class="hover:text-brand-neon transition text-white">Inicio</a>
+                <a href="/about" class="hover:text-brand-neon transition text-white">Nosotros</a>
+                <a href="/services" class="hover:text-brand-neon transition text-brand-neon">Servicios</a>
+                <a href="/contact" class="bg-brand-teal text-white px-6 py-2.5 rounded-xl hover:bg-brand-neon hover:text-brand-dark transition">Contacto</a>
+            </div>
+        </div>
+    </nav>
+
+    <header class="pt-32 pb-16 px-6 text-center border-b border-white/5 bg-brand-slate/30">
+        <div class="max-w-4xl mx-auto mt-10">
+            <h1 class="font-title text-5xl font-black text-white mb-6 uppercase italic">Catálogo de <span class="text-gradient">Servicios</span></h1>
+            <p class="text-lg text-slate-400 font-light">Soluciones técnicas detalladas para infraestructura, mantenimiento y líneas de tensión según normativas vigentes.</p>
+        </div>
+    </header>
+
+    <section class="py-20 px-6">
+        <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-10">
+            
+            <div class="glass p-10 rounded-3xl border-t-4 border-t-brand-teal hover:bg-brand-slate transition duration-300">
+                <i class="fas fa-plug text-3xl text-brand-neon mb-6"></i>
+                <h3 class="text-2xl font-bold text-white mb-4 uppercase">Instalaciones Eléctricas</h3>
+                <ul class="space-y-3 text-sm text-slate-400">
+                    <li><i class="fas fa-check text-brand-teal mr-2"></i> Elaboración de Planos Eléctricos</li>
+                    <li><i class="fas fa-check text-brand-teal mr-2"></i> Sistemas de Cámaras y Domótica</li>
+                    <li><i class="fas fa-check text-brand-teal mr-2"></i> Puesta a Tierra y Evaluación General</li>
+                    <li><i class="fas fa-check text-brand-teal mr-2"></i> Iluminación LED y Luminarias Públicas</li>
+                    <li><i class="fas fa-check text-brand-teal mr-2"></i> Medidores y Sistemas de Bombas</li>
+                    <li><i class="fas fa-check text-brand-teal mr-2"></i> Sistemas Contra Incendio y Aire Acondicionado</li>
+                </ul>
+            </div>
+
+            <div class="glass p-10 rounded-3xl border-t-4 border-t-brand-teal hover:bg-brand-slate transition duration-300">
+                <i class="fas fa-cogs text-3xl text-brand-neon mb-6"></i>
+                <h3 class="text-2xl font-bold text-white mb-4 uppercase">Tableros y Motores</h3>
+                <ul class="space-y-3 text-sm text-slate-400">
+                    <li><i class="fas fa-check text-brand-teal mr-2"></i> Rediseño de Tableros Eléctricos</li>
+                    <li><i class="fas fa-check text-brand-teal mr-2"></i> Tableros de Control y Distribución</li>
+                    <li><i class="fas fa-check text-brand-teal mr-2"></i> Rebobinado de Motores</li>
+                    <li><i class="fas fa-check text-brand-teal mr-2"></i> Mantenimiento Preventivo de Motores</li>
+                </ul>
+            </div>
+
+            <div class="glass p-10 rounded-3xl border-t-4 border-t-brand-teal hover:bg-brand-slate transition duration-300">
+                <i class="fas fa-tower-cell text-3xl text-brand-neon mb-6"></i>
+                <h3 class="text-2xl font-bold text-white mb-4 uppercase">Líneas MT e Infraestructura</h3>
+                <ul class="space-y-3 text-sm text-slate-400">
+                    <li><i class="fas fa-check text-brand-teal mr-2"></i> Mantenimiento de Líneas de Media Tensión</li>
+                    <li><i class="fas fa-check text-brand-teal mr-2"></i> Desbroce y despeje de líneas</li>
+                    <li><i class="fas fa-check text-brand-teal mr-2"></i> Mantenimiento de Infraestructuras</li>
+                    <li><i class="fas fa-check text-brand-teal mr-2"></i> Instalación de Chapas, Luminarias y Pilastras</li>
+                </ul>
+            </div>
+
+            <div class="glass p-10 rounded-3xl border-t-4 border-t-brand-teal hover:bg-brand-slate transition duration-300">
+                <i class="fas fa-car-battery text-3xl text-brand-neon mb-6"></i>
+                <h3 class="text-2xl font-bold text-white mb-4 uppercase">Grupos Electrógenos y Baterías</h3>
+                <ul class="space-y-3 text-sm text-slate-400">
+                    <li><i class="fas fa-check text-brand-teal mr-2"></i> Mantenimiento de Baterías y Rectificadores</li>
+                    <li><i class="fas fa-check text-brand-teal mr-2"></i> Mantenimiento de Grupos Electrógenos</li>
+                    <li><i class="fas fa-check text-brand-teal mr-2"></i> Preventivo, Limpieza y Mediciones</li>
+                    <li><i class="fas fa-check text-brand-teal mr-2"></i> Traslado de Combustibles y Estaciones</li>
+                </ul>
+            </div>
+
+        </div>
+    </section>
+
+    <footer class="py-12 text-center bg-brand-darker border-t border-white/5">
+        <p class="text-[10px] uppercase tracking-[0.3em] font-bold text-slate-600">© 2026 SYNKROTEC Electromecánica & Energía</p>
+    </footer>
+</body>
+</html>

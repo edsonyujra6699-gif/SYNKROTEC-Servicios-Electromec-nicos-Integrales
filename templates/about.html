@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nosotros | SYNKROTEC</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Exo+2:wght@700;900&family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: { sans: ['Inter', 'sans-serif'], title: ['Exo 2', 'sans-serif'] },
+                    colors: { brand: { dark: '#020617', slate: '#0f172a', teal: '#0A988B', neon: '#0ddecb' } }
+                }
+            }
+        }
+    </script>
+    <style>
+        .text-gradient { background: linear-gradient(90deg, #0A988B 0%, #0ddecb 100%); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
+        .glass { background: rgba(15, 23, 42, 0.85); backdrop-filter: blur(12px); border: 1px solid rgba(255, 255, 255, 0.08); }
+    </style>
+</head>
+<body class="bg-brand-dark text-slate-300 font-sans antialiased">
+
+    <nav class="fixed w-full z-50 glass border-b border-white/5">
+        <div class="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
+            <div class="font-title text-2xl font-black text-white tracking-tighter">SYNKRO<span class="text-brand-teal">TEC</span></div>
+            <div class="hidden md:flex items-center space-x-10 text-[11px] font-bold uppercase tracking-[0.2em]">
+                <a href="/" class="hover:text-brand-neon transition text-white">Inicio</a>
+                <a href="/about" class="hover:text-brand-neon transition text-brand-neon">Nosotros</a>
+                <a href="/services" class="hover:text-brand-neon transition text-white">Servicios</a>
+                <a href="/contact" class="bg-brand-teal text-white px-6 py-2.5 rounded-xl hover:bg-brand-neon hover:text-brand-dark transition">Contacto</a>
+            </div>
+        </div>
+    </nav>
+
+    <section class="pt-40 pb-20 px-6">
+        <div class="max-w-6xl mx-auto flex flex-col md:flex-row items-center gap-16">
+            <div class="md:w-1/2">
+                <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-brand-teal/30 bg-brand-teal/10 text-brand-neon text-[10px] font-bold uppercase tracking-[0.2em] mb-6">
+                    Identidad Corporativa
+                </div>
+                <h1 class="font-title text-4xl md:text-5xl font-black text-white mb-6 uppercase italic leading-tight">
+                    Respaldo Técnico en <span class="text-gradient">Bolivia</span>
+                </h1>
+                <p class="text-slate-400 mb-6 leading-relaxed font-light">
+                    Con base de operaciones en <strong>La Paz y El Alto</strong>, SYNKROTEC nace con la misión de proveer soluciones electromecánicas confiables para la industria, proyectos urbanos y el sector empresarial.
+                </p>
+                <p class="text-slate-400 mb-8 leading-relaxed font-light">
+                    Nos especializamos en el ciclo completo de la energía: desde el diseño y rediseño de tableros eléctricos, pasando por instalaciones de domótica y seguridad, hasta el mantenimiento complejo de líneas de media tensión (MT) y grupos electrógenos.
+                </p>
+                <div class="grid grid-cols-2 gap-6">
+                    <div class="border-l-2 border-brand-teal pl-4">
+                        <h4 class="text-white font-bold mb-1">Misión</h4>
+                        <p class="text-xs text-slate-500">Garantizar la continuidad operativa de nuestros clientes con máxima seguridad.</p>
+                    </div>
+                    <div class="border-l-2 border-brand-teal pl-4">
+                        <h4 class="text-white font-bold mb-1">Visión</h4>
+                        <p class="text-xs text-slate-500">Ser el referente técnico en infraestructura eléctrica a nivel nacional.</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="md:w-1/2 w-full">
+                <div class="rounded-[40px] overflow-hidden border border-white/10 shadow-2xl relative h-[500px]">
+                    <img src="{{ url_for('static', filename='images/hero.jpg') }}" class="w-full h-full object-cover brightness-75" alt="Equipo Synkrotec">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="py-12 text-center bg-brand-darker border-t border-white/5">
+        <p class="text-[10px] uppercase tracking-[0.3em] font-bold text-slate-600">© 2026 SYNKROTEC Electromecánica & Energía</p>
+    </footer>
+</body>
+</html>

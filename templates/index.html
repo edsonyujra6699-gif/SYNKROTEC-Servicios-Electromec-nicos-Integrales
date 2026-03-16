@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SYNKROTEC | Servicios Electromecánicos Integrales</title>
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Exo+2:wght@700;900&family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        title: ['Exo 2', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            dark: '#020617',  
+                            slate: '#0f172a', 
+                            teal: '#0A988B',
+                            neon: '#0ddecb'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <style>
+        .text-gradient {
+            background: linear-gradient(90deg, #0A988B 0%, #0ddecb 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .glass {
+            background: rgba(15, 23, 42, 0.85);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .pulse-neon {
+            box-shadow: 0 0 0 0 rgba(13, 222, 203, 0.7);
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            70% { box-shadow: 0 0 0 10px rgba(13, 222, 203, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(13, 222, 203, 0); }
+        }
+
+        .hero-overlay {
+            background: linear-gradient(to bottom, rgba(2, 6, 23, 0.6) 0%, rgba(2, 6, 23, 1) 100%);
+        }
+
+        .img-card {
+            transition: transform 0.7s cubic-bezier(0.4, 0, 0.2, 1), filter 0.7s ease;
+        }
+
+        .group:hover .img-card {
+            transform: scale(1.1);
+            filter: brightness(0.9);
+        }
+
+        /* Scrollbar estilizado */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #020617; }
+        ::-webkit-scrollbar-thumb { background: #0A988B; border-radius: 10px; }
+    </style>
+</head>
+<body class="bg-brand-dark text-slate-300 font-sans antialiased">
+
+    <nav class="fixed w-full z-50 glass border-b border-white/5">
+        <div class="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
+            <div class="font-title text-2xl font-black text-white tracking-tighter">
+                SYNKRO<span class="text-brand-teal">TEC</span>
+            </div>
+            <div class="hidden md:flex items-center space-x-10 text-[11px] font-bold uppercase tracking-[0.2em]">
+                <a href="/" class="hover:text-brand-neon transition text-brand-neon">Inicio</a>
+                <a href="/about" class="hover:text-brand-neon transition text-white">Nosotros</a>
+                <a href="/services" class="hover:text-brand-neon transition text-white">Servicios</a>
+                <a href="/contact" class="bg-brand-teal text-white px-6 py-2.5 rounded-xl hover:bg-brand-neon hover:text-brand-dark transition shadow-lg shadow-brand-teal/20">
+                    Contactar <i class="fas fa-bolt ml-2"></i>
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <header id="inicio" class="relative h-screen flex items-center justify-center overflow-hidden">
+        <img src="{{ url_for('static', filename='images/hero.jpg') }}" class="absolute inset-0 w-full h-full object-cover brightness-[0.5]" alt="Fondo SYNKROTEC">
+        <div class="absolute inset-0 hero-overlay"></div>
+        
+        <div class="relative z-10 text-center px-6 max-w-5xl mt-12">
+            <div class="inline-flex items-center gap-3 px-5 py-2 rounded-full border border-brand-teal/40 bg-brand-teal/10 text-brand-neon text-[10px] font-bold uppercase tracking-[0.3em] mb-10">
+                <span class="h-2 w-2 rounded-full bg-brand-neon pulse-neon"></span>
+                Soporte Industrial Permanente en Bolivia
+            </div>
+            <h1 class="font-title text-5xl md:text-[85px] font-black text-white leading-[0.85] mb-8 tracking-tighter uppercase italic">
+                Servicios<br><span class="text-gradient">Electromecánicos</span><br>Integrales
+            </h1>
+            <p class="text-lg md:text-xl text-slate-400 mb-12 max-w-2xl mx-auto font-light leading-relaxed">
+                Potencia, automatización y mantenimiento proactivo. Resolvemos los desafíos técnicos de su industria con eficiencia y rapidez.
+            </p>
+            <div class="flex flex-col sm:flex-row justify-center gap-6">
+                <a href="#ejecucion" class="bg-white text-brand-dark px-12 py-5 rounded-2xl font-bold hover:scale-105 transition shadow-2xl uppercase text-xs tracking-widest">
+                    Ver Proyectos
+                </a>
+                <a href="https://wa.me/59169881273" class="glass text-white border border-white/20 px-12 py-5 rounded-2xl font-bold hover:bg-white/10 transition flex items-center justify-center gap-3 uppercase text-xs tracking-widest">
+                    <i class="fab fa-whatsapp text-lg text-brand-neon"></i> WhatsApp Directo
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <section class="py-32 px-6">
+        <div class="max-w-7xl mx-auto">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-10">
+                <div class="glass p-12 rounded-[40px] border-l-4 border-l-brand-teal group hover:bg-brand-slate transition-all duration-500">
+                    <i class="fas fa-charging-station text-4xl text-brand-teal mb-8"></i>
+                    <h3 class="text-2xl font-bold text-white mb-4 tracking-tighter uppercase">Potencia Eléctrica</h3>
+                    <p class="text-slate-400 font-light leading-relaxed">Instalación de tableros industriales, bancos de capacitores y soluciones de alta demanda.</p>
+                </div>
+                <div class="glass p-12 rounded-[40px] border-l-4 border-l-brand-teal group hover:bg-brand-slate transition-all duration-500">
+                    <i class="fas fa-robot text-4xl text-brand-teal mb-8"></i>
+                    <h3 class="text-2xl font-bold text-white mb-4 tracking-tighter uppercase">Automatización</h3>
+                    <p class="text-slate-400 font-light leading-relaxed">Sistemas SCADA, programación de PLC y control inteligente para optimización de procesos.</p>
+                </div>
+                <div class="glass p-12 rounded-[40px] border-l-4 border-l-brand-teal group hover:bg-brand-slate transition-all duration-500">
+                    <i class="fas fa-tools text-4xl text-brand-teal mb-8"></i>
+                    <h3 class="text-2xl font-bold text-white mb-4 tracking-tighter uppercase">Mantenimiento</h3>
+                    <p class="text-slate-400 font-light leading-relaxed">Rebobinado de motores, correcciones mecánicas y prevención de fallas operativas.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="ejecucion" class="py-24 bg-brand-slate/50">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center mb-20">
+                <h2 class="font-title text-4xl font-bold text-white uppercase italic tracking-tighter">Ejecución en Campo</h2>
+                <div class="h-1 w-24 bg-brand-teal mx-auto mt-4 rounded-full"></div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                
+                <div class="relative group h-[450px] overflow-hidden rounded-[32px] border border-white/10 shadow-2xl bg-brand-dark">
+                    <img src="{{ url_for('static', filename='images/tablero.jpg') }}" class="w-full h-full object-cover img-card brightness-50" alt="Montaje de Tableros">
+                    <div class="absolute inset-0 p-10 flex flex-col justify-end bg-gradient-to-t from-brand-darker via-brand-dark/50 to-transparent">
+                        <span class="text-brand-neon text-[10px] font-black uppercase tracking-[0.2em] mb-2">Montaje</span>
+                        <h4 class="text-white font-bold text-2xl uppercase tracking-tighter mb-2">Tableros de Control</h4>
+                        <div class="h-1 w-12 bg-brand-teal rounded-full group-hover:w-full transition-all duration-500"></div>
+                    </div>
+                </div>
+
+                <div class="relative group h-[450px] overflow-hidden rounded-[32px] border border-white/10 shadow-2xl bg-brand-dark">
+                    <img src="{{ url_for('static', filename='images/plc.jpg') }}" class="w-full h-full object-cover img-card brightness-50" alt="Automatización PLC">
+                    <div class="absolute inset-0 p-10 flex flex-col justify-end bg-gradient-to-t from-brand-darker via-brand-dark/50 to-transparent">
+                        <span class="text-brand-neon text-[10px] font-black uppercase tracking-[0.2em] mb-2">Tecnología</span>
+                        <h4 class="text-white font-bold text-2xl uppercase tracking-tighter mb-2">Sistemas PLC / SCADA</h4>
+                        <div class="h-1 w-12 bg-brand-teal rounded-full group-hover:w-full transition-all duration-500"></div>
+                    </div>
+                </div>
+
+                <div class="relative group h-[450px] overflow-hidden rounded-[32px] border border-white/10 shadow-2xl bg-brand-dark">
+                    <img src="{{ url_for('static', filename='images/mantenimiento.jpg') }}" class="w-full h-full object-cover img-card brightness-50" alt="Mantenimiento Senior">
+                    <div class="absolute inset-0 p-10 flex flex-col justify-end bg-gradient-to-t from-brand-darker via-brand-dark/50 to-transparent">
+                        <span class="text-brand-neon text-[10px] font-black uppercase tracking-[0.2em] mb-2">Servicio</span>
+                        <h4 class="text-white font-bold text-2xl uppercase tracking-tighter mb-2">Mantenimiento Senior</h4>
+                        <div class="h-1 w-12 bg-brand-teal rounded-full group-hover:w-full transition-all duration-500"></div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <section class="py-32 px-6">
+        <div class="max-w-5xl mx-auto glass rounded-[60px] p-12 lg:p-24 border border-brand-teal/30 text-center relative overflow-hidden shadow-[0_0_50px_rgba(10,152,139,0.1)]">
+            <h2 class="font-title text-4xl md:text-6xl font-black text-white italic uppercase tracking-tighter mb-8">
+                ¿Listo para <span class="text-gradient">Empezar?</span>
+            </h2>
+            <p class="text-slate-400 mb-16 text-lg">Solicite una inspección técnica o presupuesto sin compromiso.</p>
+            
+            <div class="flex flex-col md:flex-row justify-center gap-12 text-sm uppercase tracking-widest font-bold text-white mb-16">
+                <div class="flex items-center justify-center gap-3">
+                    <i class="fas fa-phone-alt text-brand-teal"></i> +591 69881273
+                </div>
+                <div class="flex items-center justify-center gap-3">
+                    <i class="fas fa-envelope text-brand-teal"></i> edsonyujra6699@gmail.com
+                </div>
+            </div>
+
+            <a href="/contact" class="bg-brand-teal text-white px-16 py-6 rounded-2xl font-black uppercase tracking-[0.2em] text-xs hover:bg-brand-neon hover:text-brand-dark transition-all transform hover:scale-105 shadow-2xl">
+                Ir a Formulario de Contacto
+            </a>
+        </div>
+    </section>
+
+    <footer class="py-12 text-center bg-brand-darker border-t border-white/5">
+        <div class="font-title text-2xl font-black text-white/10 tracking-[1em] mb-4 uppercase">SYNKROTEC</div>
+        <p class="text-[9px] uppercase tracking-[0.4em] font-bold text-slate-700">
+            © 2026 Electromecánica & Energía Bolivia
+        </p>
+    </footer>
+
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>

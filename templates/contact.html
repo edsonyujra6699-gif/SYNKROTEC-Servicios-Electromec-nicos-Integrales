@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contacto | SYNKROTEC</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Exo+2:wght@700;900&family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: { sans: ['Inter', 'sans-serif'], title: ['Exo 2', 'sans-serif'] },
+                    colors: { brand: { dark: '#020617', slate: '#0f172a', teal: '#0A988B', neon: '#0ddecb' } }
+                }
+            }
+        }
+    </script>
+    <style>
+        .text-gradient { background: linear-gradient(90deg, #0A988B 0%, #0ddecb 100%); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
+        .glass { background: rgba(15, 23, 42, 0.85); backdrop-filter: blur(12px); border: 1px solid rgba(255, 255, 255, 0.08); }
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #020617; }
+        ::-webkit-scrollbar-thumb { background: #0A988B; border-radius: 10px; }
+    </style>
+</head>
+<body class="bg-brand-dark text-slate-300 font-sans antialiased">
+
+    <nav class="fixed w-full z-50 glass border-b border-white/5">
+        <div class="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
+            <div class="font-title text-2xl font-black text-white tracking-tighter">SYNKRO<span class="text-brand-teal">TEC</span></div>
+            <div class="hidden md:flex items-center space-x-10 text-[11px] font-bold uppercase tracking-[0.2em]">
+                <a href="/" class="hover:text-brand-neon transition text-white">Inicio</a>
+                <a href="/about" class="hover:text-brand-neon transition text-white">Nosotros</a>
+                <a href="/services" class="hover:text-brand-neon transition text-white">Servicios</a>
+                <a href="/contact" class="bg-brand-teal text-white px-6 py-2.5 rounded-xl text-brand-dark transition shadow-lg shadow-brand-teal/20">Contacto</a>
+            </div>
+        </div>
+    </nav>
+
+    <section class="pt-40 pb-20 px-6">
+        <div class="max-w-6xl mx-auto glass rounded-[40px] overflow-hidden flex flex-col md:flex-row border border-brand-teal/20 shadow-2xl">
+            
+            <div class="md:w-1/2 p-12 lg:p-16 bg-brand-slate/50">
+                <h1 class="font-title text-4xl font-black text-white mb-4 uppercase italic">Contacto <span class="text-gradient">Técnico</span></h1>
+                <p class="text-slate-400 mb-10 font-light text-sm">¿Necesitas mantenimiento de tableros, líneas MT o proyectos eléctricos? Escríbenos para una cotización formal.</p>
+                
+                <div class="space-y-8">
+                    <div class="flex items-center gap-5">
+                        <div class="w-12 h-12 bg-brand-teal/10 rounded-xl flex items-center justify-center text-brand-neon border border-brand-teal/20">
+                            <i class="fas fa-phone-alt"></i>
+                        </div>
+                        <div>
+                            <p class="text-[10px] font-bold uppercase text-slate-500 tracking-widest">Llamadas y WhatsApp</p>
+                            <p class="text-white font-bold">+591 69881273</p>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-5">
+                        <div class="w-12 h-12 bg-brand-teal/10 rounded-xl flex items-center justify-center text-brand-neon border border-brand-teal/20">
+                            <i class="fas fa-envelope"></i>
+                        </div>
+                        <div>
+                            <p class="text-[10px] font-bold uppercase text-slate-500 tracking-widest">Correo Electrónico</p>
+                            <p class="text-white font-bold text-sm">edsonyujra6699@gmail.com</p>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-5">
+                        <div class="w-12 h-12 bg-brand-teal/10 rounded-xl flex items-center justify-center text-brand-neon border border-brand-teal/20">
+                            <i class="fas fa-map-marker-alt"></i>
+                        </div>
+                        <div>
+                            <p class="text-[10px] font-bold uppercase text-slate-500 tracking-widest">Atención en Campo</p>
+                            <p class="text-white font-bold">La Paz · El Alto, Bolivia</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="md:w-1/2 p-12 lg:p-16">
+                <form class="space-y-6">
+                    <div>
+                        <label class="block text-[10px] font-bold text-slate-400 uppercase tracking-widest mb-2">Nombre completo</label>
+                        <input type="text" class="w-full bg-brand-dark border border-white/10 p-3 rounded-lg focus:border-brand-teal outline-none transition text-white text-sm" placeholder="Ej. Juan Pérez">
+                    </div>
+                    <div>
+                        <label class="block text-[10px] font-bold text-slate-400 uppercase tracking-widest mb-2">Asunto / Servicio requerido</label>
+                        <select class="w-full bg-brand-dark border border-white/10 p-3 rounded-lg focus:border-brand-teal outline-none transition text-slate-300 text-sm">
+                            <option>Mantenimiento de Tableros</option>
+                            <option>Instalaciones Eléctricas Generales</option>
+                            <option>Rebobinado de Motores</option>
+                            <option>Grupos Electrógenos / Baterías</option>
+                            <option>Otro requerimiento</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-[10px] font-bold text-slate-400 uppercase tracking-widest mb-2">Mensaje</label>
+                        <textarea rows="4" class="w-full bg-brand-dark border border-white/10 p-3 rounded-lg focus:border-brand-teal outline-none transition text-white text-sm" placeholder="Describa los detalles de su proyecto..."></textarea>
+                    </div>
+                    <button type="button" class="w-full bg-brand-teal py-4 text-white font-bold rounded-xl hover:bg-brand-neon hover:text-brand-dark transition uppercase tracking-widest text-xs shadow-xl shadow-brand-teal/20">
+                        Enviar Mensaje
+                    </button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <footer class="py-12 text-center bg-brand-darker border-t border-white/5">
+        <p class="text-[10px] uppercase tracking-[0.3em] font-bold text-slate-600">© 2026 SYNKROTEC</p>
+    </footer>
+</body>
+</html>
